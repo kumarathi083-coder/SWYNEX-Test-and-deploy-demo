@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruitment Portal — QA &amp; Demo</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #dfe5f0;
+      --text: #111827;
+      --muted: #4b5563;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.11);
+      --red: #dc2626;
+      --amber: #d97706;
+      --green: #16a34a;
+      --indigo: #4f46e5;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #263449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.18);
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --indigo: #6366f1;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; transition: background 0.2s, color 0.2s; }
+    .topbar {
+      height: 62px; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 0.85rem; }
+    .brand h1 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .btn {
+      height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--blue); color: var(--blue); }
+    .btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn.amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+
+    main { max-width: 1320px; margin: 0 auto; padding: 20px 24px 40px; display: grid; gap: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); min-width: 0; }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.6rem; font-weight: 800; margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    select, input { width: 100%; height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font-size: 0.82rem; }
+    .api-resp {
+      margin: 12px 0 0; padding: 12px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border);
+      font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem; height: 150px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:last-child td { border-bottom: none; }
+
+    .pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted); }
+    .pill.ok { color: var(--green); border-color: rgba(22,163,74,0.35); background: rgba(22,163,74,0.1); }
+    .pill.bad { color: var(--red); border-color: rgba(220,38,38,0.35); background: rgba(220,38,38,0.1); }
+    .pill.info { color: var(--blue); border-color: rgba(37,99,235,0.35); background: var(--blue-soft); }
+    code { background: var(--surface-soft); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; font-size: 0.82em; }
+
+    .toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 90; display: grid; gap: 10px; width: min(370px, calc(100vw - 32px)); pointer-events: none; }
+    .toast { pointer-events: auto; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 12px; padding: 11px 14px; box-shadow: 0 10px 26px rgba(15,23,42,0.14); }
+    .toast.ok { border-left-color: var(--green); }
+    .toast.err { border-left-color: var(--red); }
+    .toast-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.79rem; font-weight: 800; margin-bottom: 3px; }
+    .toast-code { color: #fff; font-size: 0.67rem; padding: 2px 7px; border-radius: 999px; background: var(--blue); margin-right: 6px; }
+    .toast.ok .toast-code { background: var(--green); }
+    .toast.err .toast-code { background: var(--red); }
+    .toast-msg { font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">QA</div>
+      <h1>Recruitment Portal &mdash; QA &amp; Demo</h1>
+    </div>
+    <button class="btn" id="themeBtn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+
+  <main>
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="grid-2">
+      <!-- Live Demo Tester -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <strong>Live Demo: Test Transition &amp; Access</strong>
+          <span class="pill info">PATCH /api/applications/{id}/status</span>
+        </div>
+        <div class="controls">
+          <div><label>application_id</label><select id="demoId"></select></div>
+          <div>
+            <label>actor_role</label>
+            <select id="demoActor">
+              <option value="viewer">viewer (Read-Only)</option>
+              <option value="requester">requester (Candidate)</option>
+              <option value="agent">agent (Sourcer)</option>
+              <option value="recruiter">recruiter (Reviewer)</option>
+              <option value="owner">owner (Hiring Manager)</option>
+            </select>
+          </div>
+          <div><label>reason</label><input id="demoReason" placeholder="Required for hold/reopen" /></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn green" onclick="runDemo('open')">Try &rarr; open</button>
+          <button class="btn amber" onclick="runDemo('pending')">Try &rarr; pending</button>
+          <button class="btn red" onclick="runDemo('closed')">Try &rarr; closed</button>
+        </div>
+        <pre class="api-resp" id="demoResp">Select an application and role to test invalid transitions or unauthorized access live...</pre>
+      </div>
+
+      <!-- Validation Summary (T01-T06) -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <strong>Validation Gate Summary (T01&ndash;T06)</strong>
+          <span class="pill ok" id="gatePill">Loading...</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Check Group</th><th>Result</th></tr></thead>
+            <tbody id="valBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- All 11 QA Cases -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong>Automated QA Matrix (11 Synthetic Cases)</strong>
+        <span class="pill info">Invalid Transitions &amp; Unauthorized Access</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>QA ID</th><th>Group</th><th>Test Case</th><th>Expected</th><th>Observed</th><th>Detail</th><th>Status</th></tr></thead>
+          <tbody id="qaBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    function toggleTheme() {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("qa-theme", dark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = dark ? "Light Mode" : "Dark Mode";
+    }
+    function applyTheme() {
+      const dark = localStorage.getItem("qa-theme") === "dark";
+      document.body.classList.toggle("dark", dark);
+      document.getElementById("themeBtn").textContent = dark ? "Light Mode" : "Dark Mode";
+    }
+    function showToast(code, title, msg, kind = "ok") {
+      const stack = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      el.className = "toast " + kind;
+      el.innerHTML = `<div class="toast-head"><span><span class="toast-code">HTTP ${code}</span>${title}</span><button style="border:none;background:none;color:var(--muted);cursor:pointer;font-size:1rem;">&times;</button></div><div class="toast-msg">${msg}</div>`;
+      el.querySelector("button").onclick = () => el.remove();
+      stack.prepend(el);
+      setTimeout(() => { if (el.isConnected) el.remove(); }, 4500);
+    }
+
+    async function loadAll() {
+      applyTheme();
+      const [sumRes, valRes, appsRes] = await Promise.all([
+        fetch("/api/qa-summary"),
+        fetch("/api/validation"),
+        fetch("/api/applications")
+      ]);
+      const sum = await sumRes.json();
+      const vals = await valRes.json();
+      const apps = await appsRes.json();
+
+      document.getElementById("gatePill").textContent = sum.deploy_gate;
+      document.getElementById("gatePill").className = "pill " + (sum.deploy_gate === "READY_FOR_DEMO" ? "ok" : "bad");
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="card"><div class="kpi-label">Deploy Gate</div><div class="kpi-val" style="color:${sum.deploy_gate === "READY_FOR_DEMO" ? "var(--green)" : "var(--red)"}; font-size:1.25rem;">${sum.deploy_gate}</div></div>
+        <div class="card"><div class="kpi-label">QA Cases Passed</div><div class="kpi-val" style="color:var(--green)">${sum.passed_cases} / ${sum.total_qa_cases}</div></div>
+        <div class="card"><div class="kpi-label">QA Cases Failed</div><div class="kpi-val" style="color:${sum.failed_cases === 0 ? "var(--blue)" : "var(--red)"}">${sum.failed_cases}</div></div>
+        <div class="card"><div class="kpi-label">Baseline Records</div><div class="kpi-val" style="color:var(--indigo)">${sum.record_count}</div></div>
+      `;
+
+      document.getElementById("valBody").innerHTML = vals.map(v => `
+        <tr><td><code>${v.test_id}</code></td><td>${v.test_case}</td><td><span class="pill ${v.pass_fail === "PASS" ? "ok" : "bad"}">${v.pass_fail}</span></td></tr>
+      `).join("");
+
+      document.getElementById("qaBody").innerHTML = (sum.cases || []).map(c => `
+        <tr>
+          <td><code>${c.qa_id}</code></td>
+          <td><code>${c.group}</code></td>
+          <td>${c.label}</td>
+          <td>HTTP ${c.expected_http}</td>
+          <td>HTTP ${c.observed_http}</td>
+          <td style="color:var(--muted);">${c.detail}</td>
+          <td><span class="pill ${c.pass_fail === "PASS" ? "ok" : "bad"}">${c.pass_fail}</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("demoId").innerHTML = (apps.data || []).map(r =>
+        `<option value="${r.application_id}">${r.application_id} (${r.status})</option>`
+      ).join("");
+    }
+
+    async function runDemo(status) {
+      const id = document.getElementById("demoId").value;
+      const actor_role = document.getElementById("demoActor").value;
+      const reason = document.getElementById("demoReason").value.trim();
+      const res = await fetch(`/api/applications/${encodeURIComponent(id)}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status, actor_role, reason })
+      });
+      const data = await res.json();
+      document.getElementById("demoResp").textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+      showToast(res.status, `Demo ${id}`, data.message || data.error || "Done", res.ok ? "ok" : "err");
+      if (res.ok) {
+        const appsRes = await fetch("/api/applications");
+        const apps = await appsRes.json();
+        document.getElementById("demoId").innerHTML = (apps.data || []).map(r =>
+          `<option value="${r.application_id}" ${r.application_id === id ? "selected" : ""}>${r.application_id} (${r.status})</option>`
+        ).join("");
+      }
+    }
+
+    loadAll().catch(err => showToast(500, "API Error", err.message, "err"));
+  </script>
+</body>
+</html>
