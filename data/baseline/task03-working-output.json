@@ -1,0 +1,404 @@
+﻿[
+    {
+        "application_id":  "APPLICATION-0001",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  [
+                               {
+                                   "from_status":  null,
+                                   "to_status":  "pending",
+                                   "actor_role":  "owner",
+                                   "reason":  "Loaded from supplied practice-data.csv",
+                                   "timestamp_utc":  "2026-12-28T19:51:16Z"
+                               },
+                               {
+                                   "from_status":  "pending",
+                                   "to_status":  "open",
+                                   "actor_role":  "recruiter",
+                                   "reason":  "Reviewed resume; shortlisted for screening",
+                                   "timestamp_utc":  "2026-12-30T12:46:09Z"
+                               }
+                           ]
+    },
+    {
+        "application_id":  "APPLICATION-0002",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "agent",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0003",
+        "role":  "owner",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0004",
+        "role":  "requester",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  [
+                               {
+                                   "from_status":  null,
+                                   "to_status":  "closed",
+                                   "actor_role":  "requester",
+                                   "reason":  "Loaded from supplied practice-data.csv",
+                                   "timestamp_utc":  "2026-12-28T19:51:16Z"
+                               },
+                               {
+                                   "from_status":  "closed",
+                                   "to_status":  "open",
+                                   "actor_role":  "owner",
+                                   "reason":  "Candidate requested reconsideration",
+                                   "timestamp_utc":  "2026-12-28T19:51:17Z"
+                               }
+                           ]
+    },
+    {
+        "application_id":  "APPLICATION-0005",
+        "role":  "agent",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 5",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "closed",
+                               "actor_role":  "agent",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0006",
+        "role":  "requester",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "requester",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0007",
+        "role":  "owner",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "closed",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0008",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "agent",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0009",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "agent",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0010",
+        "role":  "requester",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 5",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "closed",
+                               "actor_role":  "requester",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0011",
+        "role":  "agent",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "agent",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0012",
+        "role":  "owner",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "closed",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0013",
+        "role":  "owner",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0014",
+        "role":  "requester",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "requester",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0015",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 5",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0016",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0017",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0018",
+        "role":  "requester",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "requester",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0019",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "agent",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0020",
+        "role":  "requester",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 5",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "requester",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0021",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "pending",
+                               "actor_role":  "agent",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0022",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0023",
+        "role":  "agent",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "agent",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "APPLICATION-0024",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "viewer",
+        "submitted_date_is_iso":  false,
+        "status_history":  {
+                               "from_status":  null,
+                               "to_status":  "open",
+                               "actor_role":  "owner",
+                               "reason":  "Loaded from supplied practice-data.csv",
+                               "timestamp_utc":  "2026-12-28T19:51:16Z"
+                           }
+    },
+    {
+        "application_id":  "SYNTH-0001",
+        "role":  "requester",
+        "status":  "open",
+        "submitted_date":  "2026-12-29T00:00:00Z",
+        "reviewer_role":  "recruiter",
+        "submitted_date_is_iso":  true,
+        "status_history":  [
+                               {
+                                   "from_status":  null,
+                                   "to_status":  "pending",
+                                   "actor_role":  "requester",
+                                   "reason":  "Created via POST /api/applications",
+                                   "timestamp_utc":  "2026-12-28T19:51:17Z"
+                               },
+                               {
+                                   "from_status":  "pending",
+                                   "to_status":  "open",
+                                   "actor_role":  "recruiter",
+                                   "reason":  "Passed initial screening",
+                                   "timestamp_utc":  "2026-12-28T19:51:17Z"
+                               }
+                           ]
+    }
+]
