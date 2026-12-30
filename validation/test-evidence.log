@@ -1,0 +1,26 @@
+﻿=== SWYNEX Task 04 QA & Demo Readiness Test Log ===
+Run Timestamp (UTC): 2026-12-30T18:15:15Z
+Baseline records loaded: 25
+
+[QA-01 / T01] [SYNTHETIC] Normal baseline list + filter status=open -> PASS
+  Expected HTTP: 200 | Observed HTTP: 200 | Detail: count=12
+[QA-02 / T02] [SYNTHETIC] Empty body on PATCH status -> PASS
+  Expected HTTP: 400 | Observed HTTP: 400 | Detail: Empty request body.
+[QA-03 / T02] [SYNTHETIC] Missing required actor_role field -> PASS
+  Expected HTTP: 400 | Observed HTTP: 400 | Detail: Missing or invalid actor_role ''.
+[QA-04 / T03] [SYNTHETIC] Invalid status filter constraint violation (archived) -> PASS
+  Expected HTTP: 400 | Observed HTTP: 400 | Detail: Invalid status filter 'archived': must be pending, open, or closed.
+[QA-05 / T04] [SYNTHETIC] Invalid transition: closed -> pending by owner -> PASS
+  Expected HTTP: 403 | Observed HTTP: 403 | Detail: Forbidden: prohibited transition closed -> pending.
+[QA-06 / T04] [SYNTHETIC] Invalid transition: self-transition open -> open -> PASS
+  Expected HTTP: 400 | Observed HTTP: 400 | Detail: Invalid self-transition: 'APPLICATION-0001' is already 'open'.
+[QA-07 / T05] [SYNTHETIC] Unauthorized access: viewer attempts pending -> open -> PASS
+  Expected HTTP: 403 | Observed HTTP: 403 | Detail: Forbidden: viewer role is read-only.
+[QA-08 / T05] [SYNTHETIC] Unauthorized access: requester self-approves pending -> open -> PASS
+  Expected HTTP: 403 | Observed HTTP: 403 | Detail: Forbidden: 'requester' cannot perform pending -> open.
+[QA-09 / T05] [SYNTHETIC] Unauthorized access: agent attempts open -> closed -> PASS
+  Expected HTTP: 403 | Observed HTTP: 403 | Detail: Forbidden: 'agent' cannot perform open -> closed.
+[QA-10 / T06] [SYNTHETIC] Audit guard: owner reopens closed -> open without reason -> PASS
+  Expected HTTP: 400 | Observed HTTP: 400 | Detail: Audit reason is required for closed -> open.
+[QA-11 / T06] [SYNTHETIC] Audit guard: owner reopens closed -> open with valid reason -> PASS
+  Expected HTTP: 200 | Observed HTTP: 200 | Detail: Status updated: closed -> open
